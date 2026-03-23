@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>EVOS Clone | Courier panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="courier">
+  <header class="site-header compact-header">
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <span class="brand__badge">E</span>
+        <span>
+          <strong>EVOS Clone</strong>
+          <small>Courier panel</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--ghost" href="./index.html">Mijoz sahifasi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <section class="auth-box" id="courierLoginBox">
+        <div class="auth-split" id="courierAuthForms">
+          <div class="panel auth-panel">
+            <span class="eyebrow">Courier login</span>
+            <h1>Kuryer paneliga kirish</h1>
+            <p>Login va parol yashirin maydonda kiritiladi. Ketma-ket xato urinishlar vaqtincha bloklanadi.</p>
+            <form id="courierLoginForm" class="form-grid">
+              <label class="full-width">
+                <span>Login</span>
+                <input class="input" name="username" placeholder="Masalan: kuryer1" autocomplete="username" spellcheck="false" required />
+              </label>
+              <label class="full-width">
+                <span>Parol</span>
+                <input class="input" type="password" name="password" placeholder="Parolni kiriting" autocomplete="current-password" maxlength="128" required />
+              </label>
+              <button class="btn btn--primary full-width" type="submit">Kirish</button>
+            </form>
+          </div>
+
+          <div class="panel auth-panel">
+            <span class="eyebrow">Registration</span>
+            <h1>Yangi kuryer ro‘yxatdan o‘tishi</h1>
+            <p>Ro‘yxatdan o‘tgan akkaunt avval admin panelga tushadi. Admin tasdiqlaganidan keyin kirish mumkin bo‘ladi.</p>
+            <form id="courierRegisterForm" class="form-grid">
+              <label class="full-width">
+                <span>F.I.Sh</span>
+                <input class="input" name="fullName" placeholder="Ism familiya" autocomplete="name" required />
+              </label>
+              <label>
+                <span>Login</span>
+                <input class="input" name="username" placeholder="lotin harflar bilan" autocomplete="username" spellcheck="false" required />
+              </label>
+              <label>
+                <span>Telefon</span>
+                <input class="input" name="phone" placeholder="+998 90 123 45 67" autocomplete="tel" required />
+              </label>
+              <label>
+                <span>Parol</span>
+                <input class="input" type="password" name="password" placeholder="Kamida 10 belgi" autocomplete="new-password" maxlength="128" required />
+              </label>
+              <label>
+                <span>Parolni tasdiqlang</span>
+                <input class="input" type="password" name="confirmPassword" placeholder="Parolni qayta kiriting" autocomplete="new-password" maxlength="128" required />
+              </label>
+              <label class="full-width checkbox-row">
+                <input type="checkbox" name="twoFactorEnabled" />
+                <span>2-bosqichli kirishni yoqish</span>
+              </label>
+              <button class="btn btn--dark full-width" type="submit">Registratsiya yuborish</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel auth-panel hidden" id="courierOtpBox">
+          <span class="eyebrow">2-step verification</span>
+          <h1>Kodni tasdiqlang</h1>
+          <p>Bu demo 2FA. Statik HTML loyihada haqiqiy SMS/Telegram 2FA uchun backend kerak bo‘ladi.</p>
+          <div class="otp-box" id="otpHintBox">Demo OTP: <strong id="otpCodePreview">000000</strong></div>
+          <form id="courierOtpForm" class="form-grid mt-16">
+            <label class="full-width">
+              <span>6 xonali kod</span>
+              <input class="input" name="otp" inputmode="numeric" maxlength="6" placeholder="123456" required />
+            </label>
+            <div class="form-actions full-width">
+              <button class="btn btn--primary" type="submit">Tasdiqlash</button>
+              <button class="btn btn--ghost" type="button" id="resendOtpBtn">Kod qayta yuborish</button>
+              <button class="btn btn--ghost" type="button" id="cancelOtpBtn">Bekor qilish</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="courierDashboard" class="hidden">
+        <div class="dashboard-top">
+          <div>
+            <span class="eyebrow">Yetkazib berish</span>
+            <h1 id="courierWelcome">Courier</h1>
+            <p id="courierSubline">Biriktirilgan va yangi buyurtmalarni boshqarish.</p>
+          </div>
+          <button class="btn btn--dark" id="courierLogoutBtn">Chiqish</button>
+        </div>
+
+        <div class="stats-grid" id="courierStats"></div>
+
+        <section class="panel mt-24">
+          <div class="panel-head">
+            <h2>Buyurtmalar ro‘yxati</h2>
+            <div class="status-filters" id="courierFilters"></div>
+          </div>
+          <div class="orders-cards" id="courierOrders"></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/courier.js"></script>
+</body>
+</html>

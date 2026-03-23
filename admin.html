@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>EVOS Clone | Admin panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-page="admin">
+  <header class="site-header compact-header">
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <span class="brand__badge">E</span>
+        <span>
+          <strong>EVOS Clone</strong>
+          <small>Admin panel</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--ghost" href="./index.html">Mijoz sahifasi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <section class="auth-box" id="adminLoginBox">
+        <div class="panel auth-panel">
+          <span class="eyebrow">Admin</span>
+          <h1>Panelga xavfsiz kirish</h1>
+          <p>Parol ko‘rinmaydi va hash orqali tekshiriladi. Ketma-ket xato urinishlar vaqtinchalik bloklanadi.</p>
+          <form id="adminLoginForm" class="form-grid">
+            <label class="full-width">
+              <span>Parol</span>
+              <input class="input" type="password" name="password" placeholder="Admin parolini kiriting" autocomplete="current-password" maxlength="128" required />
+            </label>
+            <button class="btn btn--primary full-width" type="submit">Kirish</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="adminDashboard" class="hidden">
+        <div class="dashboard-top">
+          <div>
+            <span class="eyebrow">Boshqaruv</span>
+            <h1>Admin panel</h1>
+            <p>Taomlar, buyurtmalar va kuryer akkauntlarini boshqarish.</p>
+          </div>
+          <button class="btn btn--dark" id="adminLogoutBtn">Chiqish</button>
+        </div>
+
+        <div class="stats-grid" id="adminStats"></div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Taom qo‘shish / tahrirlash</h2>
+              <span class="pill">localStorage</span>
+            </div>
+            <form id="mealForm" class="form-grid">
+              <input type="hidden" name="id" />
+              <label>
+                <span>Nomi (UZ)</span>
+                <input class="input" name="titleUz" required />
+              </label>
+              <label>
+                <span>Nomi (RU)</span>
+                <input class="input" name="titleRu" required />
+              </label>
+              <label>
+                <span>Nomi (EN)</span>
+                <input class="input" name="titleEn" required />
+              </label>
+              <label>
+                <span>Kategoriya</span>
+                <select class="input" name="category" required>
+                  <option value="lavash">Lavash</option>
+                  <option value="burger">Burger</option>
+                  <option value="drink">Ichimlik</option>
+                </select>
+              </label>
+              <label>
+                <span>Narx</span>
+                <input class="input" type="number" name="price" min="1000" step="500" required />
+              </label>
+              <label>
+                <span>Badge</span>
+                <input class="input" name="badge" placeholder="TOP / Yangi / Aksiya" />
+              </label>
+              <label class="full-width">
+                <span>Tavsif (UZ)</span>
+                <textarea class="input textarea" name="descriptionUz" rows="3" required></textarea>
+              </label>
+              <label class="full-width">
+                <span>Tavsif (RU)</span>
+                <textarea class="input textarea" name="descriptionRu" rows="3" required></textarea>
+              </label>
+              <label class="full-width">
+                <span>Tavsif (EN)</span>
+                <textarea class="input textarea" name="descriptionEn" rows="3" required></textarea>
+              </label>
+              <div class="full-width form-actions">
+                <button class="btn btn--primary" type="submit">Saqlash</button>
+                <button class="btn btn--ghost" type="button" id="resetMealFormBtn">Tozalash</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Menyu ro‘yxati</h2>
+              <span class="pill" id="menuCountBadge">0 ta</span>
+            </div>
+            <div class="table-toolbar">
+              <input class="input" id="adminSearchInput" placeholder="Taom qidirish..." />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Nomi</th>
+                    <th>Kategoriya</th>
+                    <th>Narx</th>
+                    <th>Amallar</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMealsTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel mt-24">
+          <div class="panel-head">
+            <h2>Buyurtmalar</h2>
+            <span class="pill" id="orderCountBadge">0 ta</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Mijoz</th>
+                  <th>Mahsulotlar</th>
+                  <th>Summa</th>
+                  <th>Status</th>
+                  <th>Kuryer</th>
+                  <th>Biriktirish</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel mt-24">
+          <div class="panel-head">
+            <h2>Kuryer registratsiya so‘rovlari</h2>
+            <span class="pill" id="pendingCourierCountBadge">0 ta</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>F.I.Sh</th>
+                  <th>Login</th>
+                  <th>Telefon</th>
+                  <th>2FA</th>
+                  <th>Status</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="pendingCouriersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel mt-24">
+          <div class="panel-head">
+            <h2>Tasdiqlangan kuryerlar</h2>
+            <span class="pill" id="approvedCourierCountBadge">0 ta</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>F.I.Sh</th>
+                  <th>Login</th>
+                  <th>Telefon</th>
+                  <th>2FA</th>
+                  <th>Manba</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="approvedCouriersTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
